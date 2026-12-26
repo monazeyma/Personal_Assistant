@@ -1,0 +1,245 @@
+@import url('https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;600;700&display=swap');
+
+html,
+body,
+.stApp,
+.stApp p,
+.stApp label,
+.stApp h1,
+.stApp h2,
+.stApp h3,
+.stApp input,
+.stApp textarea,
+.stApp button p {
+  font-family: 'Vazirmatn', system-ui, sans-serif;
+}
+
+[data-testid="stMain"],
+[data-testid="stSidebarContent"] {
+  direction: rtl;
+  text-align: right;
+}
+
+.stApp {
+  background: var(--page);
+  color: var(--text);
+}
+
+.stApp h1,
+.stApp h2,
+.stApp h3,
+.stApp p,
+.stApp label {
+  color: var(--text);
+}
+
+[data-testid="stHeader"] {
+  background: transparent;
+}
+
+[data-testid="stSidebar"] {
+  background: var(--card);
+}
+
+[data-testid="stSidebar"] span {
+  color: var(--text);
+}
+
+/* کارت‌ها و فرم‌ها */
+[class*="st-key-card_"],
+.st-key-auth_card {
+  background: var(--card);
+  border-radius: 20px !important;
+  box-shadow: 0 8px 24px rgba(15, 15, 45, .07);
+}
+
+[class*="st-key-card_"] {
+  transition: transform .25s, box-shadow .25s;
+  padding: 0.75rem !important;
+  /* کاهش فاصله داخلی کادر */
+}
+
+[class*="st-key-card_"] h3 {
+  font-size: 1.05rem !important;
+  /* کوچک‌تر کردن عنوان کارت */
+  margin: 0.2rem 0 !important;
+  padding: 0 !important;
+}
+
+[class*="st-key-card_"] p {
+  font-size: 0.85rem !important;
+  /* کوچک‌تر کردن توضیح کارت */
+  margin-bottom: 0.5rem !important;
+}
+
+[class*="st-key-card_"]:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 16px 40px rgba(15, 15, 45, .14);
+}
+
+.st-key-auth_card {
+  padding: 2rem 1.75rem;
+  margin-top: 4vh;
+}
+
+[data-testid="stForm"] {
+  border: none;
+  padding: 0;
+}
+
+/* لوگو، تصویر کارت و برچسب */
+.brand {
+  text-align: center;
+}
+
+.brand img {
+  width: 72px;
+  height: 72px;
+}
+
+.brand h2 {
+  margin: 0;
+  padding: 0;
+}
+
+.brand p {
+  opacity: .65;
+}
+
+.visual {
+  height: 110px;
+  /* کاهش ارتفاع همه کادرهای تصویر */
+  width: 100%;
+  object-fit: cover;
+  border-radius: 14px;
+  margin-bottom: 0.5rem;
+}
+
+.visual.icon {
+  object-fit: contain;
+  background: #EDE9FE;
+  background-size: contain;
+  background-repeat: no-repeat;
+  background-position: center;
+}
+
+.visual.photo {
+  width: 100%;
+  /* اصلاح از 115% به 100% تا از کادر بیرون نزند */
+  height: 110px;
+  background-size: contain;
+  background-repeat: no-repeat;
+  background-position: center;
+  margin: 0 auto 0.5rem auto;
+}
+
+.emoji {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 2.8rem;
+  /* کوچک‌تر کردن سایز ایموجی برای هماهنگی با ارتفاع  */
+  background: linear-gradient(145deg, #F3E8FF, #E9D5FF);
+}
+
+.badge {
+  font-size: .7rem;
+  color: #7C6AEF;
+  background: rgba(167, 139, 250, .15);
+  padding: .15rem .6rem;
+  border-radius: 999px;
+}
+
+.stApp img.visual {
+  width: 100% !important;
+  max-width: 100%;
+  margin: 0;
+}
+
+[data-testid="stHeaderActionElements"] {
+  display: none;
+}
+
+.stApp .brand h2 {
+  text-align: center;
+}
+
+/* ورودی‌ها */
+[data-baseweb="input"],
+[data-baseweb="base-input"],
+[data-baseweb="textarea"] {
+  background: var(--field) !important;
+  border-radius: 16px !important;
+}
+
+.stApp input,
+.stApp textarea {
+  color: var(--text) !important;
+}
+
+/* دکمه‌ها */
+.stButton button,
+.stFormSubmitButton button {
+  border-radius: 999px;
+}
+
+.stButton button:not([kind="primary"]) {
+  background: transparent;
+  border-color: var(--accent);
+}
+
+.stApp button[kind^="primary"] {
+  background: #8B7CF6;
+  border: none;
+}
+
+.stApp button[kind^="primary"] p {
+  color: #fff;
+}
+
+[data-testid="stExpander"] details {
+  background: var(--card);
+  border-radius: 16px;
+}
+
+.sidebar-logo {
+  width: 34px;
+  height: 34px;
+  object-fit: contain;
+}
+
+
+[class*="st-key-card_"] {
+  position: relative;
+}
+
+[class*="st-key-open_"] {
+  position: absolute !important;
+  inset: 0;
+  z-index: 2;
+  width: 100% !important;
+  height: 100% !important;
+}
+
+[class*="st-key-open_"] div,
+[class*="st-key-open_"] button {
+  width: 100% !important;
+  height: 100% !important;
+}
+
+[class*="st-key-open_"] button {
+  opacity: 0;
+  cursor: pointer;
+}
+
+[class*="st-key-card_"]:focus-within {
+  outline: 3px solid #8B7CF6;
+}
+
+
+[data-testid="stMain"] h1,
+[data-testid="stMain"] h2,
+[data-testid="stMain"] h3 {
+  text-align: center !important;
+  width: 100%;
+}

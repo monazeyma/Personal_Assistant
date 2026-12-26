@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none">
+  <!-- Refined AI assistant robot mark — elegant, friendly, premium -->
+  <defs>
+    <linearGradient id="botGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#A78BFA"/>
+      <stop offset="100%" stop-color="#6B7AED"/>
+    </linearGradient>
+  </defs>
+  <!-- Head -->
+  <rect x="12" y="14" width="40" height="36" rx="12" stroke="url(#botGrad)" stroke-width="2.5" fill="none"/>
+  <!-- Antenna -->
+  <line x1="32" y1="14" x2="32" y2="6" stroke="url(#botGrad)" stroke-width="2.5" stroke-linecap="round"/>
+  <circle cx="32" cy="4.5" r="2.5" fill="url(#botGrad)"/>
+  <!-- Eyes -->
+  <circle cx="23" cy="30" r="4" fill="url(#botGrad)"/>
+  <circle cx="41" cy="30" r="4" fill="url(#botGrad)"/>
+  <!-- Smile -->
+  <path d="M24 40c2.5 3.5 13.5 3.5 16 0" stroke="url(#botGrad)" stroke-width="2.5" stroke-linecap="round" fill="none"/>
+  <!-- Ear left -->
+  <path d="M12 26c-3 0-5 2-5 5s2 5 5 5" stroke="url(#botGrad)" stroke-width="2.5" stroke-linecap="round" fill="none"/>
+  <!-- Ear right -->
+  <path d="M52 26c3 0 5 2 5 5s-2 5-5 5" stroke="url(#botGrad)" stroke-width="2.5" stroke-linecap="round" fill="none"/>
+  <!-- Speech bubble hint (small) -->
+  <path d="M48 18c4-1 8 1 8 5s-3 6-7 5l-3 3v-4" stroke="url(#botGrad)" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" fill="none" opacity="0.7"/>
+</svg>
