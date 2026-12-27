@@ -6,6 +6,7 @@ import streamlit as st
 from app.dates import COMMON_TIMEZONES, DEFAULT_TIMEZONE, date_label, today_date
 from auth.ui import account_menu, require_login
 from daily_planning.ui import show_daily_planning
+from exam_generation.ui import show_exam_generation, show_selected
 from free_time.logic import free_slots, parse_range
 from free_time.ui import show_free_time
 from my_plan import store
@@ -141,15 +142,15 @@ def home():
     k2.markdown(kpi_card("پیشرفت برنامه آینده", progress_value, progress_hint, progress_tone), unsafe_allow_html=True)
     k3.markdown(kpi_card("وقت آزاد امروز (۰۸ تا ۲۳)", free_value, "بر اساس کارهای ثبت‌شده‌ی امروز", free_tone), unsafe_allow_html=True)
 
-    section_heading("ابزارهای فعال", "ابزارهای آماده برای برنامه‌ریزی و مدیریت زمان تو", f"{fa_digits(len(ACTIVE_CARDS))} ابزار")
-    for col, (page, text, image) in zip(st.columns(3), ACTIVE_CARDS):
-        _render_feature_card(col, page, text, image, ready=True)
+    section_heading("ابزارهای فعال", "ابزارهای آماده برای برنامه‌ریزی، مدیریت زمان و مطالعه", f"{fa_digits(len(ACTIVE_CARDS))} ابزار")
+    for start in range(0, len(ACTIVE_CARDS), 2):
+        row = ACTIVE_CARDS[start:start + 2]
+        for col, (page, text, image) in zip(st.columns(2), row):
+            _render_feature_card(col, page, text, image, ready=True)
 
     section_heading("به‌زودی", "قابلیت‌های جدید در دست طراحی و پیاده‌سازی هستند", f"{fa_digits(len(SOON_CARDS))} بخش")
-    for start in range(0, len(SOON_CARDS), 2):
-        row = SOON_CARDS[start:start + 2]
-        for col, (page, text, image) in zip(st.columns(2), row):
-            _render_feature_card(col, page, text, image, ready=False)
+    for col, (page, text, image) in zip(st.columns(len(SOON_CARDS)), SOON_CARDS):
+        _render_feature_card(col, page, text, image, ready=False)
 
 
 def planning():
@@ -162,6 +163,14 @@ def my_plan():
 
 def free_time():
     show_free_time(user, planning_page)
+
+
+def exam():
+    show_exam_generation(user)
+
+
+def selected():
+    show_selected(user)
 
 
 def coming_soon(title: str, description: str, image: str):
@@ -183,11 +192,14 @@ home_page = st.Page(home, title="خانه", icon="🏠", default=True)
 planning_page = st.Page(planning, title="برنامه‌ریزی روزانه", icon="🗓️", url_path="planning")
 plan_page = st.Page(my_plan, title="برنامه من", icon="📋", url_path="my-plan")
 free_page = st.Page(free_time, title="ساعت‌های آزاد", icon="⏰", url_path="free-time")
+exam_page = st.Page(exam, title="تولید سؤال امتحان", icon="📝", url_path="exam")
+selected_page = st.Page(selected, title="سؤال‌های انتخابی", icon="⭐", url_path="selected-questions")
 
 ACTIVE_CARDS = [
     (planning_page, "ساخت زمان‌بندی هوشمند، متعادل و بدون تداخل با هوش مصنوعی.", "daily_planing.png"),
     (plan_page, "مدیریت کارها، افزودن کار دستی و پیگیری پیشرفت هر روز.", "my_plan.svg"),
     (free_page, "نمایش تایم‌های خالی هر روز روی خط زمانی خوانا.", "free_time.svg"),
+    (exam_page, "طراحی سؤال تمرینی هدفمند از روی جزوه، فایل یا منابع علمی.", "question.png"),
 ]
 
 
@@ -198,12 +210,12 @@ def _soon(title: str, icon: str, path: str, description: str, image: str):
 SOON_CARDS = [
     _soon("جست‌وجوی محصول", "🛍️", "products", "پیدا کردن و مقایسه‌ی محصول مناسب بر اساس نیاز و بودجه.", "shoping.png"),
     _soon("جست‌وجوی رستوران", "🍽️", "restaurants", "پیشنهاد رستوران بر اساس مکان، بودجه و نوع غذا.", "resturant.png"),
-    _soon("تولید سؤال امتحان", "📝", "exam", "طراحی سؤال تمرینی هدفمند از روی درس و جزوه.", "question.png"),
     _soon("تصحیح پاسخ امتحان", "✅", "grading", "بررسی اشتباهات و نمره‌دهی دقیق بر اساس بارم.", "answer.png"),
 ]
 
 navigation = st.navigation({
     "اصلی": [home_page, planning_page, plan_page, free_page],
+    "تحصیلی": [exam_page, selected_page],
     "به‌زودی": [card[0] for card in SOON_CARDS],
 })
 

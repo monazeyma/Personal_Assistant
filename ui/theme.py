@@ -119,7 +119,8 @@ def apply_theme() -> None:
     dark = is_dark_mode()
     colors = DARK if dark else LIGHT
     color_scheme = "dark" if dark else "light"
-    css = (HERE / "style.css").read_text(encoding="utf-8")
+    # Load rtl.css first so style.css tokens, widgets, and responsive overrides win
+    css = "\n".join((HERE / name).read_text(encoding="utf-8") for name in ("rtl.css", "style.css"))
     st.markdown(
         f"<style>:root {{{colors} color-scheme:{color_scheme};}}\n{css}</style>",
         unsafe_allow_html=True,

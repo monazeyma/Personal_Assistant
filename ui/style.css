@@ -1593,3 +1593,64 @@ body,
     font-size: 0.84rem !important;
   }
 }
+
+/* ───────────── Merged Upstream: Exam Generation, File Uploader & Chat Input ───────────── */
+[data-testid="stText"],
+[data-testid="stText"] div {
+  white-space: pre-wrap !important;
+  font-family: 'Vazirmatn', sans-serif !important;
+  color: var(--text);
+}
+
+/* Stack 3-column coming-soon cards cleanly so titles and copy have full width */
+.soon-layout {
+  flex-direction: column;
+  align-items: stretch;
+  gap: 0.7rem;
+  min-height: 204px;
+}
+
+.soon-layout .visual-stage.soon {
+  width: 100%;
+  min-width: 0;
+  height: 98px;
+}
+
+/* Dark/Light parity for Exam Generation uploader & chat input */
+.stApp [data-testid="stFileUploaderDropzone"] {
+  background-color: var(--field) !important;
+  border: 1.5px dashed var(--border-strong) !important;
+  border-radius: 16px !important;
+  color: var(--text) !important;
+}
+
+.stApp [data-testid="stFileUploaderDropzone"] span,
+.stApp [data-testid="stFileUploaderDropzone"] small {
+  color: var(--muted) !important;
+}
+
+.stApp [data-testid="stFileUploaderDropzone"] button {
+  background: var(--card) !important;
+  border: 1px solid var(--border-strong) !important;
+  color: var(--text) !important;
+  border-radius: 10px !important;
+}
+
+[data-testid="stChatInput"],
+[data-testid="stChatInput"] > div {
+  background-color: var(--field) !important;
+  border-color: var(--border) !important;
+  color: var(--text) !important;
+}
+
+[data-testid="stChatInput"] textarea {
+  color: var(--text) !important;
+  -webkit-text-fill-color: var(--text) !important;
+  background: transparent !important;
+}
+
+[data-testid="stChatMessage"] {
+  background: var(--card) !important;
+  border: 1px solid var(--border) !important;
+  border-radius: 16px !important;
+}

@@ -12,6 +12,7 @@ from daily_planning.schemas import Day, Item, Plan
 from free_time.graph import build_free_time_graph
 from free_time.logic import free_slots, has_reversed_range, normalize_time_range, parse_range
 from my_plan import store
+from ui.rtl import rich
 from ui.theme import data_uri, fa_digits, format_duration, kpi_card, ltr_badge
 
 
@@ -427,8 +428,8 @@ class TestUIScreens(unittest.TestCase):
         at.run()
         self.assertFalse(at.exception, f"Home dark exception: {at.exception}")
 
-        # Navigate to Daily Planning, My Plan, Free Time, and Coming Soon via card buttons
-        for key in ("open_planning", "open_my-plan", "open_free-time", "open_products"):
+        # Navigate to Daily Planning, My Plan, Free Time, Exam Generation, and Coming Soon via card buttons
+        for key in ("open_planning", "open_my-plan", "open_free-time", "open_exam", "open_products"):
             at = AppTest.from_file(app_path, default_timeout=15)
             at.session_state["user"] = {"id": 42, "username": "تست", "is_admin": False}
             at.run()
@@ -442,6 +443,27 @@ class TestUIScreens(unittest.TestCase):
         at.run()
         at.button(key="open_my-plan").click().run()
         self.assertFalse(at.exception, f"Empty my-plan exception: {at.exception}")
+
+    def test_selected_questions_and_rtl_rich(self):
+        from streamlit.testing.v1 import AppTest
+
+        rendered = rich("مثال: `x = 1` و تابع f(x) <script>")
+        self.assertIn("<code dir='ltr'>x = 1</code>", rendered)
+        self.assertIn("<bdi dir='ltr'>f(x) &lt;script&gt;</bdi>", rendered)
+        self.assertNotIn("<script>", rendered)
+
+        def _render_selected():
+            from exam_generation.ui import show_selected
+
+            show_selected({"id": 1, "username": "تست", "is_admin": False})
+
+        with tempfile.TemporaryDirectory() as tmpdir:
+            db_path = str(Path(tmpdir) / "sel.db")
+            with patch.dict(os.environ, {"DB_PATH": db_path}, clear=False):
+                at = AppTest.from_function(_render_selected)
+                at.run()
+                self.assertFalse(at.exception, f"show_selected exception: {at.exception}")
+                self.assertTrue(len(at.header) >= 1)
 
 
 if __name__ == "__main__":
