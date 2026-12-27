@@ -41,7 +41,7 @@ code {
       text-align: right;
       line-height: 2.1;
       color: var(--text);
-      font-family: 'Vazirmatn', sans-serif;
+      font-family: var(--font-fa) !important;
       overflow-wrap: anywhere;
 }
 

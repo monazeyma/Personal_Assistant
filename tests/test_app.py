@@ -428,8 +428,18 @@ class TestUIScreens(unittest.TestCase):
         at.run()
         self.assertFalse(at.exception, f"Home dark exception: {at.exception}")
 
-        # Navigate to Daily Planning, My Plan, Free Time, Exam Generation, and Coming Soon via card buttons
-        for key in ("open_planning", "open_my-plan", "open_free-time", "open_exam", "open_products"):
+        # Verify removed KPIs, section headings, and sidebar-only cards are absent on Home
+        home_md = "\n".join(m.value for m in at.markdown)
+        for removed_text in ("کارهای امروز", "پیشرفت برنامه آینده", "وقت آزاد امروز", "ابزارهای فعال"):
+            self.assertNotIn(removed_text, home_md)
+        button_keys = {b.key for b in at.button}
+        self.assertNotIn("open_my-plan", button_keys)
+        self.assertNotIn("open_free-time", button_keys)
+        for expected_key in ("open_planning", "open_exam", "open_products", "open_restaurants", "open_grading"):
+            self.assertIn(expected_key, button_keys)
+
+        # Navigate to Daily Planning, Exam Generation, and Coming Soon via Home cards
+        for key in ("open_planning", "open_exam", "open_products"):
             at = AppTest.from_file(app_path, default_timeout=15)
             at.session_state["user"] = {"id": 42, "username": "تست", "is_admin": False}
             at.run()
@@ -437,12 +447,26 @@ class TestUIScreens(unittest.TestCase):
             at.button(key=key).click().run()
             self.assertFalse(at.exception, f"Page {key} exception: {at.exception}")
 
-        # My Plan empty state for a user with no tasks
-        at = AppTest.from_file(app_path, default_timeout=15)
-        at.session_state["user"] = {"id": 999, "username": "کاربر جدید", "is_admin": False}
-        at.run()
-        at.button(key="open_my-plan").click().run()
-        self.assertFalse(at.exception, f"Empty my-plan exception: {at.exception}")
+        # Still cover sidebar-only pages: My Plan (populated & empty) and Free Time
+        def _render_my_plan_populated():
+            from my_plan.ui import show_my_plan
+
+            show_my_plan({"id": 42, "username": "تست", "is_admin": False})
+
+        def _render_my_plan_empty():
+            from my_plan.ui import show_my_plan
+
+            show_my_plan({"id": 999, "username": "کاربر جدید", "is_admin": False})
+
+        def _render_free_time():
+            from free_time.ui import show_free_time
+
+            show_free_time({"id": 42, "username": "تست", "is_admin": False})
+
+        for fn in (_render_my_plan_populated, _render_my_plan_empty, _render_free_time):
+            at = AppTest.from_function(fn, default_timeout=15)
+            at.run()
+            self.assertFalse(at.exception, f"{fn.__name__} exception: {at.exception}")
 
     def test_selected_questions_and_rtl_rich(self):
         from streamlit.testing.v1 import AppTest

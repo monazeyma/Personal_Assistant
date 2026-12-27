@@ -115,12 +115,21 @@ def render_dark_toggle(container=None, key: str = "dark_mode_widget") -> None:
     target.toggle("🌙 حالت تاریک", key=key, on_change=lambda: st.session_state.__setitem__("dark_mode_pref", bool(st.session_state.get(key, False))))
 
 
+FONT_LINK = (
+    "<link rel='preconnect' href='https://fonts.googleapis.com'>"
+    "<link rel='preconnect' href='https://fonts.gstatic.com' crossorigin>"
+    "<link href='https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;600;700;800&display=swap' rel='stylesheet'>"
+)
+
+
 def apply_theme() -> None:
     dark = is_dark_mode()
     colors = DARK if dark else LIGHT
     color_scheme = "dark" if dark else "light"
     # Load rtl.css first so style.css tokens, widgets, and responsive overrides win
     css = "\n".join((HERE / name).read_text(encoding="utf-8") for name in ("rtl.css", "style.css"))
+    # Keep <link> and <style> separate so CommonMark parses <style> as a Type-1 raw HTML block
+    st.markdown(FONT_LINK, unsafe_allow_html=True)
     st.markdown(
         f"<style>:root {{{colors} color-scheme:{color_scheme};}}\n{css}</style>",
         unsafe_allow_html=True,
