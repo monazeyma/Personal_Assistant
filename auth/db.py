@@ -1,7 +1,9 @@
-import sqlite3
 from contextlib import contextmanager
+import os
+from pathlib import Path
+import sqlite3
 
-DB_PATH = "users.db"
+DEFAULT_DB_PATH = Path(__file__).resolve().parent.parent / "users.db"
 
 SCHEMA = """
 CREATE TABLE IF NOT EXISTS users (
@@ -14,10 +16,15 @@ CREATE TABLE IF NOT EXISTS users (
 )
 """
 
+
+def get_db_path() -> str:
+    return (os.getenv("DB_PATH") or str(DEFAULT_DB_PATH)).strip() or str(DEFAULT_DB_PATH)
+
+
 @contextmanager
 def connect():
     """Opens the database, saves changes, and always closes it."""
-    conn = sqlite3.connect(DB_PATH)
+    conn = sqlite3.connect(get_db_path())
     conn.row_factory = sqlite3.Row
     try:
         with conn:

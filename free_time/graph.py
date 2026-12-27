@@ -2,16 +2,17 @@ from typing import TypedDict
 
 from langgraph.graph import END, START, StateGraph
 
-from app.dates import next_days
+from app.dates import next_day_infos
 from free_time.logic import free_slots, parse_range
 from my_plan.store import get_tasks
 
 
-class FreeTimeState(TypedDict):
+class FreeTimeState(TypedDict, total=False):
     user_id: int
     days_count: int
     day_start: int
     day_end: int
+    timezone: str | None
     busy: list
     result: list
 
@@ -20,11 +21,19 @@ def load_busy(state: FreeTimeState):
     """نود ۱: کارهای ثبت‌شده‌ی هر روز را می‌خواند."""
     tasks = get_tasks(state["user_id"])
     busy = []
-    for label in next_days(state["days_count"]):
-        iso = label[-11:-1]
-        ranges = [parse_range(t["time"]) for t in tasks if t["day"] == iso]
-        unknown = [t["task"] for t in tasks if t["day"] == iso and not parse_range(t["time"])]
-        busy.append({"label": label, "ranges": [r for r in ranges if r], "unknown": unknown})
+    for info in next_day_infos(state["days_count"], state.get("timezone")):
+        iso = info["iso"]
+        ranges = []
+        unknown = []
+        for t in tasks:
+            if t["day"] != iso:
+                continue
+            parsed = parse_range(t["time"])
+            if parsed:
+                ranges.append(parsed)
+            else:
+                unknown.append(t["task"])
+        busy.append({"label": info["label"], "ranges": ranges, "unknown": unknown})
     return {"busy": busy}
 
 

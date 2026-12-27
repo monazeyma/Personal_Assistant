@@ -1,24 +1,38 @@
+import hmac
+import math
 import os
 import sqlite3
+import time
 
 from dotenv import load_dotenv
 
 from auth.db import connect
-from auth.security import check_password, hash_password
+from auth.security import check_password, hash_password, is_valid_email, password_error
 
 load_dotenv()
+
+MAX_FAILED_ATTEMPTS = 5
+LOCK_SECONDS = 15 * 60
 
 
 class AuthError(Exception):
     """خطایی که پیامش به کاربر نشان داده می‌شود."""
 
 
+def _safe_equal(a: str, b: str) -> bool:
+    return hmac.compare_digest(a.encode("utf-8"), b.encode("utf-8"))
+
+
 def signup(username: str, email: str, password: str) -> dict:
-    username, email = username.strip(), email.strip().lower()
-    if not username or "@" not in email:
-        raise AuthError("اسم و ایمیل معتبر وارد کنید.")
-    if len(password) < 4:
-        raise AuthError("رمز باید حداقل ۴ کاراکتر باشد.")
+    username = (username or "").strip()
+    email = (email or "").strip().lower()
+    if not (2 <= len(username) <= 40):
+        raise AuthError("نام کاربری باید بین ۲ تا ۴۰ کاراکتر باشد.")
+    if not is_valid_email(email):
+        raise AuthError("لطفاً یک ایمیل معتبر وارد کنید.")
+    error = password_error(password)
+    if error:
+        raise AuthError(error)
     try:
         with connect() as db:
             cursor = db.execute(
@@ -31,16 +45,42 @@ def signup(username: str, email: str, password: str) -> dict:
 
 
 def login(email: str, password: str) -> dict:
-    email = email.strip().lower()
+    raw_email = (email or "").strip()
 
-    key = os.getenv("ADMIN_KEY")  # ورود سریع مدیر
-    if key and email == key and password == key:
+    key = (os.getenv("ADMIN_KEY") or "").strip()  # ورود سریع مدیر
+    if key and _safe_equal(raw_email, key) and _safe_equal(password, key):
         return {"id": 0, "username": "مدیر", "is_admin": True}
 
+    email = raw_email.lower()
+    now = time.time()
+    error_message: str | None = None
     with connect() as db:
         user = db.execute("SELECT * FROM users WHERE email = ?", (email,)).fetchone()
-    if not user or not check_password(password, user["password"]):
-        raise AuthError("ایمیل یا رمز اشتباه است.")
+        if user and user["locked_until"] > now:
+            remaining_min = max(1, math.ceil((user["locked_until"] - now) / 60))
+            error_message = f"حساب موقتاً قفل شده است. لطفاً {remaining_min} دقیقه دیگر تلاش کنید."
+        elif not user or not check_password(password, user["password"]):
+            if user:
+                attempts = user["failed_attempts"] + 1
+                if attempts >= MAX_FAILED_ATTEMPTS:
+                    db.execute(
+                        "UPDATE users SET failed_attempts = 0, locked_until = ? WHERE id = ?",
+                        (now + LOCK_SECONDS, user["id"]),
+                    )
+                else:
+                    db.execute(
+                        "UPDATE users SET failed_attempts = ? WHERE id = ?",
+                        (attempts, user["id"]),
+                    )
+            error_message = "ایمیل یا رمز اشتباه است."
+        elif user["failed_attempts"] > 0 or user["locked_until"] > 0:
+            db.execute(
+                "UPDATE users SET failed_attempts = 0, locked_until = 0 WHERE id = ?",
+                (user["id"],),
+            )
+
+    if error_message is not None:
+        raise AuthError(error_message)
     return {"id": user["id"], "username": user["username"], "is_admin": False}
 
 
@@ -49,7 +89,8 @@ def change_password(user_id: int, old: str, new: str) -> None:
         row = db.execute("SELECT password FROM users WHERE id = ?", (user_id,)).fetchone()
         if not row or not check_password(old, row["password"]):
             raise AuthError("رمز فعلی اشتباه است.")
-        if len(new) < 4:
-            raise AuthError("رمز جدید باید حداقل ۴ کاراکتر باشد.")
+        error = password_error(new)
+        if error:
+            raise AuthError(error)
         db.execute("UPDATE users SET password = ? WHERE id = ?",
                    (hash_password(new), user_id))
