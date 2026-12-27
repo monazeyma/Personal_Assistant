@@ -1,0 +1,57 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 160 120" fill="none">
+  <defs>
+    <linearGradient id="ftGrad" x1="15%" y1="10%" x2="85%" y2="95%">
+      <stop offset="0%" stop-color="#A78BFA"/>
+      <stop offset="100%" stop-color="#6B7AED"/>
+    </linearGradient>
+    <linearGradient id="ftFace" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FFFFFF"/>
+      <stop offset="100%" stop-color="#F1ECFF"/>
+    </linearGradient>
+    <linearGradient id="ftGold" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FFE19C"/>
+      <stop offset="100%" stop-color="#F5B84B"/>
+    </linearGradient>
+    <linearGradient id="ftOpen" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#34D399"/>
+      <stop offset="100%" stop-color="#10B981"/>
+    </linearGradient>
+    <filter id="ftShadow" x="0" y="0" width="160" height="120" filterUnits="userSpaceOnUse">
+      <feDropShadow dx="0" dy="8" stdDeviation="8" flood-color="#6B7AED" flood-opacity="0.18"/>
+    </filter>
+  </defs>
+
+  <!-- Soft ground shadow & floating accents -->
+  <ellipse cx="80" cy="102" rx="46" ry="9" fill="url(#ftGrad)" opacity="0.18"/>
+  <circle cx="32" cy="76" r="5" fill="url(#ftGold)" opacity="0.85"/>
+  <circle cx="132" cy="40" r="6" fill="url(#ftGrad)" opacity="0.32"/>
+
+  <!-- Clock body -->
+  <g filter="url(#ftShadow)">
+    <circle cx="80" cy="57" r="39" fill="url(#ftFace)" stroke="url(#ftGrad)" stroke-width="3.5"/>
+  </g>
+
+  <!-- Inner dial track -->
+  <circle cx="80" cy="57" r="29" stroke="#E6E0FA" stroke-width="7" fill="none"/>
+
+  <!-- Highlighted open free-time arc -->
+  <path d="M80 28 A29 29 0 0 1 108 64.5" stroke="url(#ftOpen)" stroke-width="7" stroke-linecap="round" fill="none"/>
+
+  <!-- Subtle busy arc -->
+  <path d="M58 76 A29 29 0 0 1 54 44" stroke="url(#ftGrad)" stroke-width="7" stroke-linecap="round" opacity="0.65" fill="none"/>
+
+  <!-- Hour ticks -->
+  <circle cx="80" cy="23" r="1.8" fill="#8B7CF6"/>
+  <circle cx="114" cy="57" r="1.8" fill="#8B7CF6"/>
+  <circle cx="80" cy="91" r="1.8" fill="#8B7CF6"/>
+  <circle cx="46" cy="57" r="1.8" fill="#8B7CF6"/>
+
+  <!-- Clock hands -->
+  <line x1="80" y1="57" x2="80" y2="39" stroke="url(#ftGrad)" stroke-width="3.4" stroke-linecap="round"/>
+  <line x1="80" y1="57" x2="94" y2="63" stroke="url(#ftGrad)" stroke-width="3" stroke-linecap="round"/>
+  <circle cx="80" cy="57" r="4.2" fill="url(#ftGold)"/>
+
+  <!-- Sparkle star -->
+  <path d="M119 22l2.1 5.4 5.4 2.1-5.4 2.1-2.1 5.4-2.1-5.4-5.4-2.1 5.4-2.1z" fill="url(#ftGold)"/>
+  <path d="M35 30l1.4 3.6 3.6 1.4-3.6 1.4-1.4 3.6-1.4-3.6-3.6-1.4 3.6-1.4z" fill="url(#ftGrad)" opacity="0.7"/>
+</svg>
