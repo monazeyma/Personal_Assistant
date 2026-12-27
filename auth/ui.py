@@ -59,11 +59,8 @@ def _auth_screen():
         unsafe_allow_html=True,
     )
 
-    _, middle, _ = st.columns([1, 1.55, 1])
-    with middle.container(border=True, key="auth_card"):
-        _, toggle_col = st.columns([1.2, 1.35])
-        with toggle_col:
-            render_dark_toggle(key="auth_dark_toggle")
+    with st.container(border=True, key="auth_card"):
+        render_dark_toggle(key="auth_dark_toggle")
         brand("برنامه‌ریزی هوشمند، مدیریت کارها و زمان آزاد شما")
         login_tab, register_tab = st.tabs(["ورود به حساب", "ساخت حساب جدید"])
         with login_tab:
