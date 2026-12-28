@@ -10,7 +10,7 @@ DARK = "--page:#12121F; --card:#1C1C32; --field:#23233A; --text:#F0EEF8; --accen
 
 def apply_theme() -> None:
     colors = DARK if st.session_state.get("dark_mode") else LIGHT
-    css = (HERE / "style.css").read_text(encoding="utf-8")
+    css = "".join((HERE / name).read_text(encoding="utf-8") for name in ("style.css", "rtl.css"))
     st.markdown(f"<style>:root {{{colors}}}\n{css}</style>", unsafe_allow_html=True)
 
 

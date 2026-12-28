@@ -5,6 +5,7 @@ from daily_planning.ui import show_daily_planning
 from my_plan.ui import show_my_plan
 from free_time.ui import show_free_time
 from ui.theme import apply_theme, data_uri
+from exam_generation.ui import show_exam_generation, show_selected
 
 
 st.set_page_config(page_title="personal_assistant", page_icon="ui/assets/logo.svg",
@@ -54,6 +55,17 @@ def my_plan():
 def free_time():
     show_free_time(user)
 
+def exam():
+    show_exam_generation(user)
+
+
+def selected():
+    show_selected(user)
+
+
+selected_page = st.Page(selected, title="سؤال‌های انتخابی", icon="⭐",
+                        url_path="selected-questions")
+
 def coming_soon(title):
     def page():
         st.header(title)
@@ -74,7 +86,8 @@ CARDS = [
      "روزت را با زمان‌بندی منظم کن.", "daily_planing.png", True),
     (soon("جست‌وجوی محصول", "🛍️", "products"), "محصول مناسب را پیدا و مقایسه کن.", "shoping.png", False),
     (soon("جست‌وجوی رستوران", "🍽️", "restaurants"), "بر اساس مکان، بودجه و نوع غذا.", "resturant.png", False),
-    (soon("تولید سؤال امتحان", "📝", "exam"), "سؤال تمرینی از درس و جزوه.", "answer.png", False),
+    (st.Page(exam, title="تولید سؤال امتحان", icon="📝", url_path="exam"),
+     "سؤال تمرینی از درس و جزوه.", "answer.png", True),
     (soon("تصحیح پاسخ امتحان", "✅", "grading"), "اشتباهات و نمره بر اساس بارم.", "question.png", False),
 ]
 pages = [card[0] for card in CARDS]
@@ -82,7 +95,7 @@ pages = [card[0] for card in CARDS]
 
 navigation = st.navigation({
     "اصلی": [home_page, plan_page, free_page] + pages[:3],
-    "تحصیلی": pages[3:],
+     "تحصیلی": pages[3:] + [selected_page],
 })
 st.sidebar.toggle("🌙 حالت تاریک", key="dark_mode")
 account_menu(user)

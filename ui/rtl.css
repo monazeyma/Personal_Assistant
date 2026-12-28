@@ -1,0 +1,188 @@
+/* راست‌به‌چپ در همه‌ی بخش‌ها */
+[data-testid="stMain"],
+[data-testid="stSidebar"],
+[data-testid="stSidebarContent"],
+[data-testid="stSidebarNav"],
+[data-testid="stSidebarNav"] a,
+[data-testid="stSidebarUserContent"],
+[data-testid="stBottom"],
+[data-testid="stChatMessage"],
+[data-testid="stExpander"],
+[data-baseweb="popover"],
+[data-baseweb="menu"] {
+      direction: rtl !important;
+      text-align: right !important;
+}
+
+.stApp input,
+.stApp textarea {
+      direction: rtl;
+      text-align: right;
+}
+
+[data-testid="stSidebarNav"] a span {
+      text-align: right;
+}
+
+[data-testid="stSlider"],
+pre,
+code {
+      direction: ltr !important;
+      text-align: left !important;
+}
+
+[data-testid="InputInstructions"] {
+      display: none !important;
+}
+
+/* متن سؤال و جواب */
+.qa {
+      direction: rtl;
+      text-align: right;
+      line-height: 2.1;
+      color: var(--text);
+      font-family: 'Vazirmatn', sans-serif;
+      overflow-wrap: anywhere;
+}
+
+.qa bdi {
+      unicode-bidi: isolate;
+}
+
+.qa pre {
+      background: var(--field);
+      color: var(--text);
+      border-radius: 12px;
+      padding: 12px;
+      overflow-x: auto;
+      line-height: 1.6;
+}
+
+.qa-head {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      align-items: center;
+      margin-bottom: 8px;
+}
+
+.pill {
+      border-radius: 999px;
+      padding: 0 12px;
+      font-size: .8rem;
+      background: var(--field);
+}
+
+.pill.num {
+      background: #8B7CF6;
+      color: #fff;
+}
+
+.pill.آسان {
+      background: #D1FAE5;
+      color: #065F46;
+}
+
+.pill.متوسط {
+      background: #FEF3C7;
+      color: #92400E;
+}
+
+.pill.سخت {
+      background: #FEE2E2;
+      color: #991B1B;
+}
+
+.option {
+      display: flex;
+      gap: 10px;
+      border: 1px solid rgba(139, 124, 246, .3);
+      border-radius: 12px;
+      padding: 4px 14px;
+      margin-top: 8px;
+}
+
+.option.correct {
+      background: #D1FAE5;
+      color: #065F46;
+      border-color: #34D399;
+}
+
+.option b {
+      flex: none;
+}
+
+.qa .line {
+      display: flex;
+      gap: 8px;
+      align-items: baseline;
+}
+
+.qa .line>span {
+      flex: 1;
+      min-width: 0;
+}
+
+.qa .line[dir="rtl"] {
+      text-align: right;
+}
+
+.qa .line[dir="ltr"] {
+      text-align: left;
+}
+
+.qa .marker {
+      flex: none;
+      color: #8B7CF6;
+}
+
+.qa code {
+      display: inline-block;
+      background: var(--field);
+      color: var(--text);
+      border-radius: 6px;
+      padding: 0 6px;
+      unicode-bidi: isolate;
+}
+
+.qa pre code {
+      display: block;
+      background: none;
+      padding: 0;
+}
+
+/* پیام‌ها و توضیح‌های کوچک */
+[data-testid="stMain"] [data-testid="stCaptionContainer"] p,
+[data-testid="stMain"] [data-testid="stAlertContainer"] p {
+      direction: rtl;
+      text-align: right;
+}
+
+[data-testid="stMain"] h2 {
+      text-align: center !important;
+      width: 100%;
+}
+
+/* دکمه‌ی آزمون جدید سمت راست */
+.st-key-new_exam,
+.st-key-new_exam [data-testid="stButton"] {
+      width: 100% !important;
+}
+
+.st-key-new_exam [data-testid="stButton"] {
+      display: flex;
+      direction: rtl;
+      justify-content: flex-start;
+}
+
+.st-key-new_exam button {
+      width: fit-content !important;
+      margin-left: auto !important;
+      margin-right: 0 !important;
+}
+
+.st-key-new_exam [data-testid="stButton"]>div {
+      width: 100% !important;
+      display: flex;
+      justify-content: flex-start;
+}
